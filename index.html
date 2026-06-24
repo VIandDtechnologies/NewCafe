@@ -1,0 +1,1498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Brew & Bite - Premium luxury cafe offering artisan coffee, gourmet food, and unforgettable dining experiences. Order online now.">
+<meta name="keywords" content="premium cafe, coffee shop, gourmet food, online ordering, espresso, cappuccino, pizza, burger">
+<meta name="author" content="Brew & Bite">
+<meta property="og:title" content="Brew & Bite - Premium Luxury Cafe">
+<meta property="og:description" content="Experience artisan coffee and gourmet cuisine at Brew & Bite">
+<meta property="og:type" content="website">
+<title>Brew & Bite | Premium Luxury Cafe - Artisan Coffee & Gourmet Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600;700;800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Brew & Bite",
+  "image": "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/133572c55-3469-4db3-9ad9-6fe897d781b3.png",
+  "priceRange": "₹₹",
+  "servesCuisine": ["Coffee", "Italian", "American", "Desserts"],
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "123 MG Road",
+    "addressLocality": "Bangalore",
+    "addressCountry": "IN"
+  },
+  "telephone": "+91-9876543210"
+}
+</script>
+<style>
+:root{
+  --primary:#8B4513;
+  --primary-light:#D2691E;
+  --accent:#D4A574;
+  --gold:#C9A96E;
+  --cream:#F5E6D3;
+  --bg:#FFF8F0;
+  --card:rgba(255,255,255,0.75);
+  --text:#2C1810;
+  --text-light:#6B5344;
+  --border:rgba(139,69,19,0.15);
+  --shadow:0 20px 60px rgba(139,69,19,0.15);
+  --glass:rgba(255,255,255,0.6);
+  --gradient:linear-gradient(135deg,#8B4513 0%,#D2691E 50%,#D4A574 100%);
+  --radius:20px;
+}
+[data-theme="dark"]{
+  --bg:#1A0F0A;
+  --card:rgba(40,25,18,0.7);
+  --text:#F5E6D3;
+  --text-light:#B8997E;
+  --border:rgba(212,165,116,0.2);
+  --shadow:0 20px 60px rgba(0,0,0,0.5);
+  --glass:rgba(40,25,18,0.6);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:background 0.4s,color 0.4s;
+}
+h1,h2,h3,h4{font-family:'Playfair Display',serif}
+.script{font-family:'Dancing Script',cursive}
+
+/* NAV */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:15px 5%;
+  background:var(--glass);
+  backdrop-filter:blur(20px);
+  -webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all 0.3s;
+}
+.nav.scrolled{padding:10px 5%;box-shadow:var(--shadow)}
+.logo{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:900;
+  background:var(--gradient);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  cursor:pointer;
+}
+.logo span{font-family:'Dancing Script',cursive;font-size:1.8rem}
+.nav-links{display:flex;gap:30px;align-items:center;list-style:none}
+.nav-links a{
+  color:var(--text);text-decoration:none;font-weight:500;
+  font-size:0.95rem;position:relative;transition:color 0.3s;
+}
+.nav-links a:hover{color:var(--primary-light)}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-5px;left:0;
+  width:0;height:2px;background:var(--gradient);
+  transition:width 0.3s;
+}
+.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;gap:15px;align-items:center}
+.icon-btn{
+  width:42px;height:42px;border-radius:50%;
+  background:var(--card);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all 0.3s;color:var(--text);
+  font-size:1.1rem;position:relative;
+}
+.icon-btn:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.cart-badge{
+  position:absolute;top:-5px;right:-5px;
+  background:var(--primary);color:#fff;
+  font-size:0.7rem;font-weight:700;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.menu-toggle{display:none;font-size:1.5rem}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(135deg,rgba(26,15,10,0.7),rgba(139,69,19,0.4)),
+    url('https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/133572c55-3469-4db3-9ad9-6fe897d781b3.png') center/cover;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  padding:120px 5% 60px;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 20% 50%,rgba(212,165,116,0.3),transparent 50%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  text-align:center;color:#fff;
+  max-width:900px;
+}
+.hero-tag{
+  display:inline-block;padding:8px 20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.3);
+  border-radius:50px;
+  font-size:0.9rem;margin-bottom:25px;
+  animation:fadeInDown 1s;
+}
+.hero h1{
+  font-size:clamp(2.5rem,6vw,5rem);
+  font-weight:900;line-height:1.1;
+  margin-bottom:20px;
+  animation:fadeInUp 1s;
+}
+.hero h1 span{
+  font-family:'Dancing Script',cursive;
+  color:var(--accent);
+}
+.hero p{
+  font-size:clamp(1rem,2vw,1.3rem);
+  margin-bottom:35px;opacity:0.95;
+  animation:fadeInUp 1s 0.2s backwards;
+}
+.hero-btns{
+  display:flex;gap:15px;justify-content:center;flex-wrap:wrap;
+  animation:fadeInUp 1s 0.4s backwards;
+}
+.btn{
+  padding:15px 35px;border-radius:50px;
+  font-weight:600;font-size:1rem;
+  cursor:pointer;border:none;
+  transition:all 0.3s;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;
+}
+.btn-primary{
+  background:var(--gradient);color:#fff;
+  box-shadow:0 10px 30px rgba(139,69,19,0.4);
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 40px rgba(139,69,19,0.6)}
+.btn-outline{
+  background:transparent;color:#fff;
+  border:2px solid rgba(255,255,255,0.5);
+}
+.btn-outline:hover{background:rgba(255,255,255,0.15);border-color:#fff}
+.hero-stats{
+  display:flex;gap:40px;justify-content:center;
+  margin-top:50px;flex-wrap:wrap;
+  animation:fadeInUp 1s 0.6s backwards;
+}
+.stat{text-align:center}
+.stat-num{font-size:2rem;font-weight:800;color:var(--accent)}
+.stat-label{font-size:0.9rem;opacity:0.9}
+
+/* SECTIONS */
+section{padding:100px 5%}
+.section-header{text-align:center;margin-bottom:60px}
+.section-tag{
+  display:inline-block;
+  color:var(--primary-light);font-weight:600;
+  font-size:0.9rem;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:15px;
+}
+.section-title{
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:700;margin-bottom:15px;
+}
+.section-subtitle{
+  color:var(--text-light);
+  max-width:600px;margin:0 auto;
+  font-size:1.05rem;
+}
+
+/* MENU */
+.menu-controls{
+  max-width:1400px;margin:0 auto 40px;
+  display:flex;gap:15px;flex-wrap:wrap;
+  justify-content:center;align-items:center;
+}
+.search-box{
+  flex:1;min-width:250px;max-width:400px;
+  position:relative;
+}
+.search-box input{
+  width:100%;padding:14px 20px 14px 50px;
+  border-radius:50px;border:1px solid var(--border);
+  background:var(--card);color:var(--text);
+  font-size:1rem;backdrop-filter:blur(10px);
+  transition:all 0.3s;
+}
+.search-box input:focus{outline:none;border-color:var(--primary-light);box-shadow:0 0 0 3px rgba(210,105,30,0.15)}
+.search-box::before{
+  content:'';position:absolute;left:18px;top:50%;
+  transform:translateY(-50%);
+}
+.categories{
+  display:flex;gap:10px;flex-wrap:wrap;
+  justify-content:center;
+  max-width:1400px;margin:0 auto;
+}
+.cat-btn{
+  padding:10px 20px;border-radius:50px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);cursor:pointer;
+  font-weight:500;font-size:0.9rem;
+  transition:all 0.3s;backdrop-filter:blur(10px);
+}
+.cat-btn:hover{transform:translateY(-2px)}
+.cat-btn.active{
+  background:var(--gradient);color:#fff;
+  border-color:transparent;
+  box-shadow:0 5px 20px rgba(139,69,19,0.3);
+}
+
+/* MENU GRID */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:25px;
+  max-width:1400px;margin:0 auto;
+}
+.menu-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  backdrop-filter:blur(20px);
+  transition:all 0.4s;
+  display:flex;flex-direction:column;
+  position:relative;
+}
+.menu-card:hover{
+  transform:translateY(-8px);
+  box-shadow:var(--shadow);
+}
+.card-img-wrap{
+  position:relative;overflow:hidden;
+  aspect-ratio:16/10;
+}
+.card-img-wrap img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.6s;
+}
+.menu-card:hover .card-img-wrap img{transform:scale(1.08)}
+.card-badges{
+  position:absolute;top:15px;left:15px;
+  display:flex;gap:8px;flex-wrap:wrap;
+}
+.badge{
+  padding:5px 12px;border-radius:20px;
+  font-size:0.75rem;font-weight:700;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.badge-best{background:linear-gradient(135deg,#FFD700,#FFA500);color:#333}
+.badge-new{background:linear-gradient(135deg,#00C853,#66BB6A);color:#fff}
+.badge-discount{background:linear-gradient(135deg,#E91E63,#FF5252);color:#fff}
+.card-fav{
+  position:absolute;top:15px;right:15px;
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,0.9);
+  border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;transition:all 0.3s;
+}
+.card-fav:hover,.card-fav.active{background:#E91E63;color:#fff;transform:scale(1.1)}
+.card-body{padding:20px;flex:1;display:flex;flex-direction:column}
+.card-category{
+  color:var(--primary-light);font-size:0.8rem;
+  font-weight:600;text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:8px;
+}
+.card-title{
+  font-size:1.3rem;font-weight:700;
+  margin-bottom:8px;
+}
+.card-desc{
+  color:var(--text-light);font-size:0.9rem;
+  line-height:1.5;margin-bottom:15px;flex:1;
+}
+.card-rating{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:15px;
+}
+.stars{color:#FFB800;font-size:0.95rem}
+.rating-num{font-weight:600;font-size:0.9rem}
+.rating-count{color:var(--text-light);font-size:0.85rem}
+.card-footer{
+  display:flex;justify-content:space-between;
+  align-items:center;gap:10px;
+}
+.card-price{
+  font-size:1.4rem;font-weight:800;
+  color:var(--primary);
+}
+.card-price .original{
+  font-size:0.9rem;color:var(--text-light);
+  text-decoration:line-through;font-weight:400;
+  margin-left:5px;
+}
+.card-actions{display:flex;gap:8px}
+.add-btn{
+  padding:10px 18px;border-radius:12px;
+  background:var(--gradient);color:#fff;
+  border:none;cursor:pointer;font-weight:600;
+  font-size:0.85rem;transition:all 0.3s;
+}
+.add-btn:hover{transform:scale(1.05)}
+.quick-btn{
+  padding:10px 14px;border-radius:12px;
+  background:var(--card);border:1px solid var(--border);
+  color:var(--text);cursor:pointer;
+  font-size:0.85rem;transition:all 0.3s;
+}
+.quick-btn:hover{background:var(--primary);color:#fff}
+
+/* 360 VIEWER */
+.viewer-360{
+  background:linear-gradient(135deg,#2C1810,#8B4513);
+  color:#fff;position:relative;overflow:hidden;
+}
+.viewer-360::before{
+  content:'';position:absolute;inset:0;
+  background:url('https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/199da7880-feb1-4cc6-bf3a-4d684d9736c5.png') center/cover;
+  opacity:0.3;
+}
+.viewer-container{
+  position:relative;z-index:2;
+  max-width:1200px;margin:0 auto;
+}
+.viewer-360 .section-tag{color:var(--accent)}
+.viewer-360 .section-title{color:#fff}
+.viewer-360 .section-subtitle{color:rgba(255,255,255,0.8)}
+.viewer-frame{
+  aspect-ratio:16/9;
+  background:rgba(0,0,0,0.4);
+  border-radius:var(--radius);
+  overflow:hidden;position:relative;
+  cursor:grab;border:2px solid rgba(255,255,255,0.2);
+  backdrop-filter:blur(10px);
+}
+.viewer-frame:active{cursor:grabbing}
+.viewer-image{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.3s;
+}
+.viewer-controls{
+  position:absolute;bottom:20px;left:50%;
+  transform:translateX(-50%);
+  display:flex;gap:10px;
+  background:rgba(0,0,0,0.6);
+  padding:10px 20px;border-radius:50px;
+  backdrop-filter:blur(10px);
+}
+.viewer-btn{
+  width:40px;height:40px;border-radius:50%;
+  background:rgba(255,255,255,0.2);border:none;
+  color:#fff;cursor:pointer;font-size:1.1rem;
+  transition:all 0.3s;
+}
+.viewer-btn:hover{background:var(--primary-light)}
+.viewer-btn.active{background:var(--primary-light)}
+.viewer-hint{
+  position:absolute;top:20px;left:50%;
+  transform:translateX(-50%);
+  background:rgba(0,0,0,0.6);
+  padding:8px 18px;border-radius:20px;
+  font-size:0.85rem;
+  display:flex;align-items:center;gap:8px;
+  animation:pulse 2s infinite;
+}
+.viewer-tabs{
+  display:flex;gap:10px;justify-content:center;
+  margin-top:25px;flex-wrap:wrap;
+}
+.viewer-tab{
+  padding:10px 22px;border-radius:50px;
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.2);
+  color:#fff;cursor:pointer;font-weight:500;
+  transition:all 0.3s;
+}
+.viewer-tab.active{background:var(--primary-light);border-color:transparent}
+.viewer-order{
+  text-align:center;margin-top:30px;
+}
+
+/* ABOUT */
+.about-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+  max-width:1300px;margin:0 auto;
+}
+.about-img{
+  position:relative;border-radius:var(--radius);
+  overflow:hidden;aspect-ratio:4/5;
+}
+.about-img img{width:100%;height:100%;object-fit:cover}
+.about-img::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,transparent 50%,rgba(139,69,19,0.3));
+}
+.about-content h2{font-size:2.5rem;margin-bottom:20px}
+.about-content p{
+  color:var(--text-light);line-height:1.8;
+  margin-bottom:20px;font-size:1.05rem;
+}
+.about-features{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:20px;margin-top:30px;
+}
+.feature{
+  padding:20px;background:var(--card);
+  border-radius:15px;border:1px solid var(--border);
+  backdrop-filter:blur(10px);
+}
+.feature-icon{font-size:2rem;margin-bottom:10px}
+.feature h4{font-size:1.1rem;margin-bottom:5px}
+.feature p{font-size:0.9rem;margin:0}
+
+/* GALLERY */
+.gallery{background:var(--cream)}
+[data-theme="dark"] .gallery{background:rgba(139,69,19,0.1)}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:200px;
+  gap:15px;
+  max-width:1400px;margin:0 auto;
+}
+.gallery-item{
+  border-radius:15px;overflow:hidden;
+  cursor:pointer;position:relative;
+}
+.gallery-item:nth-child(1),.gallery-item:nth-child(6),.gallery-item:nth-child(9){
+  grid-column:span 2;grid-row:span 2;
+}
+.gallery-item img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.5s;
+}
+.gallery-item:hover img{transform:scale(1.1)}
+.gallery-item::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(0,0,0,0.5),transparent);
+  opacity:0;transition:opacity 0.3s;
+}
+.gallery-item:hover::after{opacity:1}
+
+/* REVIEWS */
+.reviews-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:25px;
+  max-width:1300px;margin:0 auto;
+}
+.review-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:30px;backdrop-filter:blur(20px);
+  transition:all 0.3s;
+}
+.review-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+.review-header{
+  display:flex;align-items:center;gap:15px;
+  margin-bottom:15px;
+}
+.review-avatar{
+  width:55px;height:55px;border-radius:50%;
+  background:var(--gradient);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;font-weight:700;font-size:1.3rem;
+}
+.review-info h4{font-size:1.1rem;margin-bottom:3px}
+.review-info span{color:var(--text-light);font-size:0.85rem}
+.review-stars{color:#FFB800;margin-bottom:15px}
+.review-text{color:var(--text-light);line-height:1.7;font-size:0.95rem}
+
+/* FAQ */
+.faq-list{
+  max-width:800px;margin:0 auto;
+  display:flex;flex-direction:column;gap:15px;
+}
+.faq-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:15px;
+  overflow:hidden;backdrop-filter:blur(10px);
+}
+.faq-q{
+  padding:20px 25px;cursor:pointer;
+  display:flex;justify-content:space-between;
+  align-items:center;font-weight:600;
+  transition:background 0.3s;
+}
+.faq-q:hover{background:rgba(139,69,19,0.05)}
+.faq-icon{transition:transform 0.3s;font-size:1.2rem}
+.faq-item.active .faq-icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.4s,padding 0.3s;
+  padding:0 25px;
+  color:var(--text-light);line-height:1.7;
+}
+.faq-item.active .faq-a{max-height:200px;padding:0 25px 20px}
+
+/* CONTACT */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:40px;
+  max-width:1300px;margin:0 auto;
+}
+.contact-info{
+  background:var(--gradient);
+  border-radius:var(--radius);
+  padding:40px;color:#fff;
+  position:relative;overflow:hidden;
+}
+.contact-info::before{
+  content:'';position:absolute;
+  top:-50px;right:-50px;
+  width:200px;height:200px;
+  background:rgba(255,255,255,0.1);
+  border-radius:50%;
+}
+.contact-info h3{font-size:1.8rem;margin-bottom:20px}
+.contact-item{
+  display:flex;gap:15px;margin-bottom:20px;
+  align-items:flex-start;
+}
+.contact-icon{
+  width:45px;height:45px;border-radius:12px;
+  background:rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;flex-shrink:0;
+}
+.contact-form{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:40px;backdrop-filter:blur(20px);
+}
+.form-group{margin-bottom:20px}
+.form-group label{
+  display:block;margin-bottom:8px;
+  font-weight:500;font-size:0.9rem;
+}
+.form-group input,.form-group textarea,.form-group select{
+  width:100%;padding:14px 18px;
+  border:1px solid var(--border);
+  border-radius:12px;
+  background:var(--bg);color:var(--text);
+  font-size:1rem;font-family:inherit;
+  transition:all 0.3s;
+}
+.form-group input:focus,.form-group textarea:focus{
+  outline:none;border-color:var(--primary-light);
+  box-shadow:0 0 0 3px rgba(210,105,30,0.15);
+}
+.form-group textarea{resize:vertical;min-height:120px}
+.map-wrap{
+  margin-top:40px;border-radius:var(--radius);
+  overflow:hidden;height:300px;
+  border:1px solid var(--border);
+}
+.map-wrap iframe{width:100%;height:100%;border:0}
+
+/* FOOTER */
+footer{
+  background:linear-gradient(135deg,#2C1810,#1A0F0A);
+  color:#fff;padding:80px 5% 30px;
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr 1fr;
+  gap:40px;
+  max-width:1300px;margin:0 auto;
+}
+.footer-brand .logo{font-size:2rem;margin-bottom:15px;display:inline-block}
+.footer-brand p{opacity:0.8;line-height:1.7;margin-bottom:20px}
+.social-links{display:flex;gap:12px}
+.social-link{
+  width:42px;height:42px;border-radius:50%;
+  background:rgba(255,255,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;text-decoration:none;
+  transition:all 0.3s;
+}
+.social-link:hover{background:var(--primary-light);transform:translateY(-3px)}
+.footer-col h4{
+  font-size:1.1rem;margin-bottom:20px;
+  font-family:'Inter',sans-serif;font-weight:600;
+}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:10px}
+.footer-col a{
+  color:rgba(255,255,255,0.8);
+  text-decoration:none;transition:color 0.3s;
+  font-size:0.95rem;
+}
+.footer-col a:hover{color:var(--accent)}
+.footer-bottom{
+  text-align:center;padding-top:30px;
+  margin-top:50px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  opacity:0.7;font-size:0.9rem;
+}
+
+/* CART SIDEBAR */
+.cart-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.5);
+  z-index:2000;opacity:0;
+  pointer-events:none;transition:opacity 0.3s;
+}
+.cart-overlay.active{opacity:1;pointer-events:auto}
+.cart-sidebar{
+  position:fixed;top:0;right:-450px;
+  width:100%;max-width:450px;height:100vh;
+  background:var(--bg);
+  z-index:2001;
+  transition:right 0.4s cubic-bezier(0.4,0,0.2,1);
+  display:flex;flex-direction:column;
+  box-shadow:-10px 0 40px rgba(0,0,0,0.2);
+}
+.cart-sidebar.active{right:0}
+.cart-header{
+  padding:25px;border-bottom:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+}
+.cart-header h3{font-size:1.4rem}
+.cart-close{
+  width:40px;height:40px;border-radius:50%;
+  background:var(--card);border:none;
+  cursor:pointer;font-size:1.3rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.cart-items{flex:1;overflow-y:auto;padding:20px}
+.cart-item{
+  display:flex;gap:15px;
+  padding:15px;background:var(--card);
+  border-radius:15px;margin-bottom:15px;
+  border:1px solid var(--border);
+}
+.cart-item-img{
+  width:80px;height:80px;border-radius:12px;
+  overflow:hidden;flex-shrink:0;
+}
+.cart-item-img img{width:100%;height:100%;object-fit:cover}
+.cart-item-info{flex:1}
+.cart-item-info h4{font-size:1rem;margin-bottom:5px}
+.cart-item-info .price{color:var(--primary);font-weight:700}
+.qty-control{
+  display:flex;align-items:center;gap:10px;
+  margin-top:8px;
+}
+.qty-btn{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--gradient);color:#fff;
+  border:none;cursor:pointer;font-weight:700;
+}
+.qty-num{font-weight:600;min-width:20px;text-align:center}
+.cart-remove{
+  background:none;border:none;
+  color:#E91E63;cursor:pointer;
+  font-size:1.2rem;align-self:flex-start;
+}
+.cart-empty{
+  text-align:center;padding:60px 20px;
+  color:var(--text-light);
+}
+.cart-empty-icon{font-size:4rem;margin-bottom:15px;opacity:0.5}
+.cart-footer{
+  padding:25px;border-top:1px solid var(--border);
+  background:var(--card);backdrop-filter:blur(20px);
+}
+.cart-subtotal{
+  display:flex;justify-content:space-between;
+  margin-bottom:10px;font-size:0.95rem;
+}
+.cart-total{
+  display:flex;justify-content:space-between;
+  font-size:1.3rem;font-weight:700;
+  margin-bottom:20px;padding-top:15px;
+  border-top:1px solid var(--border);
+}
+.coupon-box{
+  display:flex;gap:10px;margin-bottom:15px;
+}
+.coupon-box input{
+  flex:1;padding:12px 15px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  background:var(--bg);color:var(--text);
+}
+.coupon-btn{
+  padding:12px 20px;border-radius:10px;
+  background:var(--gradient);color:#fff;
+  border:none;cursor:pointer;font-weight:600;
+}
+.checkout-btn{
+  width:100%;padding:16px;border-radius:12px;
+  background:var(--gradient);color:#fff;
+  border:none;cursor:pointer;
+  font-weight:700;font-size:1rem;
+  transition:all 0.3s;
+}
+.checkout-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(139,69,19,0.4)}
+.checkout-btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* MODAL */
+.modal-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:3000;
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.modal-overlay.active{display:flex}
+.modal{
+  background:var(--bg);
+  border-radius:var(--radius);
+  max-width:600px;width:100%;
+  max-height:90vh;overflow-y:auto;
+  padding:40px;position:relative;
+  animation:modalIn 0.4s;
+}
+.modal-close{
+  position:absolute;top:20px;right:20px;
+  width:35px;height:35px;border-radius:50%;
+  background:var(--card);border:none;
+  cursor:pointer;font-size:1.2rem;
+}
+.modal h2{font-size:1.8rem;margin-bottom:20px}
+.modal .form-row{
+  display:grid;grid-template-columns:1fr 1fr;gap:15px;
+}
+.payment-options{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  margin-bottom:20px;
+}
+.payment-opt{
+  padding:15px;border:2px solid var(--border);
+  border-radius:12px;cursor:pointer;
+  text-align:center;transition:all 0.3s;
+  font-weight:500;
+}
+.payment-opt.active{
+  border-color:var(--primary-light);
+  background:rgba(139,69,19,0.1);
+}
+.success-icon{
+  width:80px;height:80px;border-radius:50%;
+  background:linear-gradient(135deg,#00C853,#66BB6A);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.5rem;color:#fff;
+  margin:0 auto 20px;
+  animation:scaleIn 0.5s;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:30px;left:50%;
+  transform:translateX(-50%) translateY(100px);
+  background:var(--gradient);color:#fff;
+  padding:15px 30px;border-radius:50px;
+  font-weight:600;z-index:4000;
+  opacity:0;transition:all 0.4s;
+  box-shadow:0 10px 30px rgba(139,69,19,0.4);
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ANIMATIONS */
+@keyframes fadeInUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeInDown{from{opacity:0;transform:translateY(-30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.5}}
+@keyframes modalIn{from{opacity:0;transform:scale(0.9)}to{opacity:1;transform:scale(1)}}
+@keyframes scaleIn{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+.reveal{opacity:0;transform:translateY(40px);transition:all 0.8s}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .menu-grid{grid-template-columns:1fr}
+  .about-grid,.contact-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(3,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links{display:none}
+  .menu-toggle{display:block}
+  .nav-links.mobile{
+    display:flex;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:var(--bg);padding:20px;
+    border-bottom:1px solid var(--border);
+    gap:15px;
+  }
+  .reviews-grid,.gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid .gallery-item:nth-child(n){grid-column:auto;grid-row:auto}
+  .footer-grid{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+  .modal .form-row{grid-template-columns:1fr}
+  section{padding:70px 5%}
+}
+@media(max-width:480px){
+  .hero-stats{gap:20px}
+  .stat-num{font-size:1.5rem}
+  .reviews-grid,.gallery-grid{grid-template-columns:1fr}
+  .payment-options{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="logo" onclick="scrollTo({top:0,behavior:'smooth'})">Brew <span>&</span> Bite</div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#viewer360">360° View</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="icon-btn" id="themeToggle" title="Toggle theme"></button>
+    <button class="icon-btn" id="cartBtn" title="Cart">
+      🛒<span class="cart-badge" id="cartBadge">0</span>
+    </button>
+    <button class="menu-toggle icon-btn" id="menuToggle">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-tag">✨ Premium Artisan Experience</div>
+    <h1>Where Every Sip Tells a <span>Story</span></h1>
+    <p>Handcrafted coffee, gourmet cuisine, and unforgettable moments. Experience the finest cafe culture in the heart of the city.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn btn-primary">Order Now →</a>
+      <a href="#viewer360" class="btn btn-outline"> 360° Tour</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Menu Items</div></div>
+      <div class="stat"><div class="stat-num">15K+</div><div class="stat-label">Happy Customers</div></div>
+      <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+      <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Open Hours</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Menu</div>
+    <h2 class="section-title">Crafted with Passion</h2>
+    <p class="section-subtitle">Explore our carefully curated selection of artisan beverages and gourmet dishes</p>
+  </div>
+
+  <div class="menu-controls reveal">
+    <div class="search-box">
+      <input type="text" id="searchInput" placeholder="Search menu items...">
+    </div>
+  </div>
+
+  <div class="categories reveal" id="categories">
+    <button class="cat-btn active" data-cat="all">All Items</button>
+    <button class="cat-btn" data-cat="Coffee">Coffee</button>
+    <button class="cat-btn" data-cat="Espresso">Espresso</button>
+    <button class="cat-btn" data-cat="Cappuccino">Cappuccino</button>
+    <button class="cat-btn" data-cat="Latte">Latte</button>
+    <button class="cat-btn" data-cat="Cold Coffee">Cold Coffee</button>
+    <button class="cat-btn" data-cat="Tea">Tea</button>
+    <button class="cat-btn" data-cat="Shakes">Shakes</button>
+    <button class="cat-btn" data-cat="Smoothies">Smoothies</button>
+    <button class="cat-btn" data-cat="Pizza">Pizza</button>
+    <button class="cat-btn" data-cat="Burger">Burger</button>
+    <button class="cat-btn" data-cat="Sandwich">Sandwich</button>
+    <button class="cat-btn" data-cat="Desserts">Desserts</button>
+  </div>
+
+  <div class="menu-grid" id="menuGrid" style="margin-top:40px"></div>
+</section>
+
+<!-- 360 VIEWER -->
+<section id="viewer360" class="viewer-360">
+  <div class="viewer-container">
+    <div class="section-header reveal">
+      <div class="section-tag">Immersive Experience</div>
+      <h2 class="section-title">360° Cafe Tour</h2>
+      <p class="section-subtitle">Step inside our world. Drag to explore every corner of Brew & Bite.</p>
+    </div>
+
+    <div class="viewer-frame reveal" id="viewerFrame">
+      <img class="viewer-image" id="viewerImg" src="https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/199da7880-feb1-4cc6-bf3a-4d684d9736c5.png" alt="360 cafe view">
+      <div class="viewer-hint">🖱️ Drag to rotate • Scroll to zoom</div>
+      <div class="viewer-controls">
+        <button class="viewer-btn" onclick="rotateViewer(-1)">⟲</button>
+        <button class="viewer-btn active" onclick="toggleAutoRotate()">▶</button>
+        <button class="viewer-btn" onclick="rotateViewer(1)">⟳</button>
+        <button class="viewer-btn" onclick="toggleFullscreen()"></button>
+      </div>
+    </div>
+
+    <div class="viewer-tabs reveal">
+      <button class="viewer-tab active" onclick="switchView('interior',this)">Cafe Interior</button>
+      <button class="viewer-tab" onclick="switchView('table',this)">Table View</button>
+      <button class="viewer-tab" onclick="switchView('product',this)">Product Showcase</button>
+    </div>
+
+    <div class="viewer-order reveal">
+      <a href="#menu" class="btn btn-primary">Order Now from This View →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-img reveal">
+      <img src="https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/133572c55-3469-4db3-9ad9-6fe897d781b3.png" alt="About Brew & Bite">
+    </div>
+    <div class="about-content reveal">
+      <div class="section-tag">Our Story</div>
+      <h2>Crafted Since 2015</h2>
+      <p>Born from a passion for exceptional coffee and culinary artistry, Brew & Bite has become the city's most beloved cafe destination. Every cup is a masterpiece, every dish a celebration.</p>
+      <p>We source our beans from sustainable farms across Colombia, Ethiopia, and India, roasting them to perfection in-house daily.</p>
+      <div class="about-features">
+        <div class="feature"><div class="feature-icon">☕</div><h4>Artisan Coffee</h4><p>Single-origin beans</p></div>
+        <div class="feature"><div class="feature-icon">🌱</div><h4>Fresh Ingredients</h4><p>Farm to table</p></div>
+        <div class="feature"><div class="feature-icon">‍🍳</div><h4>Expert Chefs</h4><p>10+ years experience</p></div>
+        <div class="feature"><div class="feature-icon">🏆</div><h4>Award Winning</h4><p>Best Cafe 2023</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="gallery">
+  <div class="section-header reveal">
+    <div class="section-tag">Visual Journey</div>
+    <h2 class="section-title">Our Gallery</h2>
+    <p class="section-subtitle">A glimpse into the Brew & Bite experience</p>
+  </div>
+  <div class="gallery-grid reveal" id="galleryGrid"></div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-header reveal">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">What Our Guests Say</h2>
+    <p class="section-subtitle">Real stories from our beloved customers</p>
+  </div>
+  <div class="reviews-grid" id="reviewsGrid"></div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--cream)">
+  <div class="section-header reveal">
+    <div class="section-tag">FAQ</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+  </div>
+  <div class="faq-list reveal" id="faqList"></div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-title">Visit Us</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info reveal">
+      <h3>Contact Information</h3>
+      <p style="opacity:0.9;margin-bottom:30px">We'd love to hear from you. Drop by or reach out anytime!</p>
+      <div class="contact-item"><div class="contact-icon">📍</div><div><strong>Address</strong><br>123 MG Road, Bangalore 560001</div></div>
+      <div class="contact-item"><div class="contact-icon">📞</div><div><strong>Phone</strong><br>+91 98765 43210</div></div>
+      <div class="contact-item"><div class="contact-icon">✉️</div><div><strong>Email</strong><br>hello@brewandbite.in</div></div>
+      <div class="contact-item"><div class="contact-icon">🕐</div><div><strong>Hours</strong><br>Mon-Sun: 7AM - 11PM</div></div>
+    </div>
+    <form class="contact-form reveal" onsubmit="handleContact(event)">
+      <div class="form-group"><label>Name</label><input type="text" required></div>
+      <div class="form-group"><label>Email</label><input type="email" required></div>
+      <div class="form-group"><label>Subject</label><input type="text" required></div>
+      <div class="form-group"><label>Message</label><textarea required></textarea></div>
+      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center">Send Message</button>
+    </form>
+  </div>
+  <div class="map-wrap reveal">
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3888.0047644194253!2d77.6069733!3d12.9715987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae1670c9b44e6d%3A0xf8dfc3e8517e4fe0!2sBengaluru%2C+Karnataka!5e0!3m2!1sen!2sin!4v1234567890" allowfullscreen loading="lazy"></iframe>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="logo">Brew <span>&</span> Bite</div>
+      <p>Premium artisan cafe serving handcrafted coffee and gourmet cuisine since 2015.</p>
+      <div class="social-links">
+        <a href="#" class="social-link">📘</a>
+        <a href="#" class="social-link">📷</a>
+        <a href="#" class="social-link">🐦</a>
+        <a href="#" class="social-link">▶️</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Dine In</a></li>
+        <li><a href="#">Takeaway</a></li>
+        <li><a href="#">Home Delivery</a></li>
+        <li><a href="#">Catering</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 Brew & Bite. All rights reserved. Made with ❤️ in India</div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>Your Cart 🛒</h3>
+    <button class="cart-close" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="coupon-box">
+      <input type="text" id="couponInput" placeholder="Coupon code">
+      <button class="coupon-btn" onclick="applyCoupon()">Apply</button>
+    </div>
+    <div class="cart-subtotal"><span>Subtotal</span><span id="subtotal">₹0</span></div>
+    <div class="cart-subtotal"><span>Discount</span><span id="discount" style="color:#00C853">-₹0</span></div>
+    <div class="cart-subtotal"><span>Tax (5%)</span><span id="tax">₹0</span></div>
+    <div class="cart-total"><span>Total</span><span id="total">₹0</span></div>
+    <button class="checkout-btn" id="checkoutBtn" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</aside>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal('checkoutModal')">✕</button>
+    <h2>Checkout</h2>
+    <form onsubmit="placeOrder(event)">
+      <div class="form-row">
+        <div class="form-group"><label>Full Name</label><input type="text" required></div>
+        <div class="form-group"><label>Phone</label><input type="tel" required></div>
+      </div>
+      <div class="form-group"><label>Delivery Address</label><textarea required></textarea></div>
+      <div class="form-group">
+        <label>Payment Method</label>
+        <div class="payment-options">
+          <div class="payment-opt active" onclick="selectPayment(this,'cod')">💵 Cash on Delivery</div>
+          <div class="payment-opt" onclick="selectPayment(this,'upi')">📱 UPI / Online</div>
+        </div>
+      </div>
+      <button type="submit" class="checkout-btn">Place Order</button>
+    </form>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal" style="text-align:center">
+    <button class="modal-close" onclick="closeModal('successModal')">✕</button>
+    <div class="success-icon">✓</div>
+    <h2>Order Confirmed!</h2>
+    <p style="color:var(--text-light);margin:20px 0">Your order has been placed successfully. We'll notify you on WhatsApp shortly.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="btn btn-primary" onclick="orderWhatsApp()">📱 Order via WhatsApp</button>
+      <button class="btn btn-outline" style="color:var(--text);border-color:var(--border)" onclick="closeModal('successModal')">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// DATA
+const products=[
+  {id:1,name:"Classic Cappuccino",cat:"Cappuccino",price:180,original:220,rating:4.8,reviews:234,best:true,desc:"Silky steamed milk with rich espresso and velvety foam art.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1aa696f72-49e1-4122-84eb-ddbabed0b5e2.png"},
+  {id:2,name:"Iced Caramel Coffee",cat:"Cold Coffee",price:220,rating:4.9,reviews:189,best:true,new:true,desc:"Chilled espresso with caramel drizzle, cream, and ice.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1480e1fe0-5d89-4732-bb98-82dc02473438.png"},
+  {id:3,name:"Double Shot Espresso",cat:"Espresso",price:120,rating:4.7,reviews:156,desc:"Bold and intense double shot of premium Arabica beans.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/12d34fde0-452d-4a22-beec-21b356ec6e53.png"},
+  {id:4,name:"Margherita Pizza",cat:"Pizza",price:320,original:380,rating:4.6,reviews:312,best:true,discount:15,desc:"Fresh mozzarella, basil, and San Marzano tomato sauce.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1cc09474f-b3d0-4c30-ba5c-dc77f42ceab4.png"},
+  {id:5,name:"Gourmet Cheese Burger",cat:"Burger",price:280,rating:4.8,reviews:278,new:true,desc:"Juicy patty with melted cheddar, fresh veggies, brioche bun.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1bc23e6b8-cec1-439c-aca4-9803071fbd27.png"},
+  {id:6,name:"Chocolate Lava Cake",cat:"Desserts",price:240,rating:4.9,reviews:421,best:true,desc:"Warm molten chocolate cake with vanilla ice cream & berries.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/122523da6-c68e-4300-ab58-389240595f9f.png"},
+  {id:7,name:"Berry Smoothie Bowl",cat:"Smoothies",price:260,rating:4.7,reviews:145,new:true,desc:"Acai blend topped with granola, fresh fruits & chia seeds.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/16ed7488a-efa7-441c-9ee3-35e7e9e5ceb0.png"},
+  {id:8,name:"Grilled Club Sandwich",cat:"Sandwich",price:220,rating:4.6,reviews:198,desc:"Triple-decker with grilled chicken, veggies & special sauce.",img:"https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1512535f4-c758-4115-872f-6b0ebcd32660.png"},
+];
+
+const reviews=[
+  {name:"Priya Sharma",initial:"P",rating:5,text:"Absolutely love this place! The cappuccino is the best in the city and the ambiance is perfect for work or dates.",date:"2 days ago"},
+  {name:"Rahul Verma",initial:"R",rating:5,text:"The chocolate lava cake is to die for. Great service, cozy atmosphere. My go-to weekend spot!",date:"1 week ago"},
+  {name:"Ananya Patel",initial:"A",rating:5,text:"Premium quality coffee and food. The 360° virtual tour convinced me to visit and I wasn't disappointed!",date:"2 weeks ago"},
+];
+
+const faqs=[
+  {q:"What are your opening hours?",a:"We're open daily from 7:00 AM to 11:00 PM, including holidays."},
+  {q:"Do you offer home delivery?",a:"Yes! We deliver within 10km radius. Orders above ₹500 get free delivery."},
+  {q:"Is there parking available?",a:"Yes, we have dedicated parking space for 20 cars and bike parking."},
+  {q:"Do you accept online payments?",a:"We accept UPI, credit/debit cards, net banking, and cash on delivery."},
+  {q:"Can I book a table for an event?",a:"Absolutely! Call us at +91 98765 43210 or use the contact form to reserve."},
+];
+
+const galleryImgs=[
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/133572c55-3469-4db3-9ad9-6fe897d781b3.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1aa696f72-49e1-4122-84eb-ddbabed0b5e2.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1480e1fe0-5d89-4732-bb98-82dc02473438.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1cc09474f-b3d0-4c30-ba5c-dc77f42ceab4.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1bc23e6b8-cec1-439c-aca4-9803071fbd27.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/122523da6-c68e-4300-ab58-389240595f9f.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/16ed7488a-efa7-441c-9ee3-35e7e9e5ceb0.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1512535f4-c758-4115-872f-6b0ebcd32660.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/199da7880-feb1-4cc6-bf3a-4d684d9736c5.png",
+  "https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/12d34fde0-452d-4a22-beec-21b356ec6e53.png",
+];
+
+// STATE
+let cart=[];
+let currentCat='all';
+let searchQuery='';
+let couponApplied=false;
+let autoRotate=true;
+let viewerRotation=0;
+
+// RENDER MENU
+function renderMenu(){
+  const grid=document.getElementById('menuGrid');
+  let filtered=products.filter(p=>{
+    const matchCat=currentCat==='all'||p.cat===currentCat;
+    const matchSearch=p.name.toLowerCase().includes(searchQuery.toLowerCase())||p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+    return matchCat&&matchSearch;
+  });
+  if(filtered.length===0){
+    grid.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--text-light)">No items found</div>';
+    return;
+  }
+  grid.innerHTML=filtered.map(p=>`
+    <div class="menu-card">
+      <div class="card-img-wrap">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        <div class="card-badges">
+          ${p.best?'<span class="badge badge-best">★ Best Seller</span>':''}
+          ${p.new?'<span class="badge badge-new">NEW</span>':''}
+          ${p.discount?`<span class="badge badge-discount">-${p.discount}%</span>`:''}
+        </div>
+        <button class="card-fav" onclick="toggleFav(this)">♡</button>
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.cat}</div>
+        <h3 class="card-title">${p.name}</h3>
+        <p class="card-desc">${p.desc}</p>
+        <div class="card-rating">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}${p.rating%1>=0.5?'½':''}</span>
+          <span class="rating-num">${p.rating}</span>
+          <span class="rating-count">(${p.reviews} reviews)</span>
+        </div>
+        <div class="card-footer">
+          <div class="card-price">₹${p.price}${p.original?`<span class="original">${p.original}</span>`:''}</div>
+          <div class="card-actions">
+            <button class="quick-btn" onclick="quickOrder(${p.id})" title="Quick Order">⚡</button>
+            <button class="add-btn" onclick="addToCart(${p.id})">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// RENDER GALLERY
+function renderGallery(){
+  const grid=document.getElementById('galleryGrid');
+  grid.innerHTML=galleryImgs.map((img,i)=>`
+    <div class="gallery-item" onclick="openLightbox('${img}')">
+      <img src="${img}" alt="Gallery ${i+1}" loading="lazy">
+    </div>
+  `).join('');
+}
+
+// RENDER REVIEWS
+function renderReviews(){
+  document.getElementById('reviewsGrid').innerHTML=reviews.map(r=>`
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-avatar">${r.initial}</div>
+        <div class="review-info"><h4>${r.name}</h4><span>${r.date}</span></div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.rating)}</div>
+      <p class="review-text">"${r.text}"</p>
+    </div>
+  `).join('');
+}
+
+// RENDER FAQ
+function renderFAQ(){
+  document.getElementById('faqList').innerHTML=faqs.map((f,i)=>`
+    <div class="faq-item" onclick="toggleFaq(this)">
+      <div class="faq-q"><span>${f.q}</span><span class="faq-icon">+</span></div>
+      <div class="faq-a">${f.a}</div>
+    </div>
+  `).join('');
+}
+
+// CART
+function addToCart(id){
+  const p=products.find(x=>x.id===id);
+  const existing=cart.find(x=>x.id===id);
+  if(existing)existing.qty++;
+  else cart.push({...p,qty:1});
+  updateCart();
+  showToast(`${p.name} added to cart!`);
+}
+
+function removeFromCart(id){
+  cart=cart.filter(x=>x.id!==id);
+  updateCart();
+}
+
+function changeQty(id,delta){
+  const item=cart.find(x=>x.id===id);
+  if(item){
+    item.qty+=delta;
+    if(item.qty<=0)removeFromCart(id);
+    else updateCart();
+  }
+}
+
+function updateCart(){
+  const badge=document.getElementById('cartBadge');
+  const items=document.getElementById('cartItems');
+  const totalQty=cart.reduce((s,i)=>s+i.qty,0);
+  badge.textContent=totalQty;
+  if(cart.length===0){
+    items.innerHTML='<div class="cart-empty"><div class="cart-empty-icon">🛒</div><p>Your cart is empty</p></div>';
+  }else{
+    items.innerHTML=cart.map(i=>`
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${i.img}" alt="${i.name}"></div>
+        <div class="cart-item-info">
+          <h4>${i.name}</h4>
+          <div class="price">₹${i.price*i.qty}</div>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(${i.id},-1)">−</button>
+            <span class="qty-num">${i.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${i.id},1)">+</button>
+          </div>
+        </div>
+        <button class="cart-remove" onclick="removeFromCart(${i.id})">🗑</button>
+      </div>
+    `).join('');
+  }
+  const subtotal=cart.reduce((s,i)=>s+i.price*i.qty,0);
+  const discountAmt=couponApplied?Math.round(subtotal*0.1):0;
+  const tax=Math.round((subtotal-discountAmt)*0.05);
+  const total=subtotal-discountAmt+tax;
+  document.getElementById('subtotal').textContent='₹'+subtotal;
+  document.getElementById('discount').textContent='-₹'+discountAmt;
+  document.getElementById('tax').textContent=''+tax;
+  document.getElementById('total').textContent='₹'+total;
+  document.getElementById('checkoutBtn').disabled=cart.length===0;
+}
+
+function applyCoupon(){
+  const code=document.getElementById('couponInput').value.trim().toUpperCase();
+  if(code==='BREW10'||code==='WELCOME'){
+    couponApplied=true;
+    updateCart();
+    showToast('Coupon applied! 10% discount');
+  }else{
+    showToast('Invalid coupon code');
+  }
+}
+
+function toggleCart(){
+  document.getElementById('cartSidebar').classList.toggle('active');
+  document.getElementById('cartOverlay').classList.toggle('active');
+}
+
+// CHECKOUT
+function openCheckout(){
+  if(cart.length===0)return;
+  toggleCart();
+  document.getElementById('checkoutModal').classList.add('active');
+}
+
+function closeModal(id){document.getElementById(id).classList.remove('active')}
+
+function selectPayment(el,type){
+  document.querySelectorAll('.payment-opt').forEach(x=>x.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function placeOrder(e){
+  e.preventDefault();
+  closeModal('checkoutModal');
+  document.getElementById('successModal').classList.add('active');
+  cart=[];
+  updateCart();
+}
+
+function orderWhatsApp(){
+  const msg=encodeURIComponent("Hi Brew & Bite! I'd like to place an order. Please share the menu.");
+  window.open(`https://wa.me/919876543210?text=${msg}`,'_blank');
+}
+
+function quickOrder(id){
+  addToCart(id);
+  setTimeout(()=>toggleCart(),300);
+}
+
+// UI HELPERS
+function toggleFav(btn){btn.classList.toggle('active');btn.textContent=btn.classList.contains('active')?'♥':'♡'}
+function toggleFaq(item){item.classList.toggle('active')}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500)}
+function handleContact(e){e.preventDefault();showToast('Message sent successfully!');e.target.reset()}
+
+// CATEGORIES
+document.querySelectorAll('.cat-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    currentCat=btn.dataset.cat;
+    renderMenu();
+  });
+});
+
+// SEARCH
+document.getElementById('searchInput').addEventListener('input',e=>{
+  searchQuery=e.target.value;
+  renderMenu();
+});
+
+// CART
+document.getElementById('cartBtn').addEventListener('click',toggleCart);
+document.getElementById('cartOverlay').addEventListener('click',toggleCart);
+
+// THEME
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  const isDark=document.documentElement.getAttribute('data-theme')==='dark';
+  document.documentElement.setAttribute('data-theme',isDark?'':'dark');
+  document.getElementById('themeToggle').textContent=isDark?'🌙':'️';
+});
+
+// MOBILE MENU
+document.getElementById('menuToggle').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('mobile');
+});
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// 360 VIEWER
+const viewerImg=document.getElementById('viewerImg');
+const viewerFrame=document.getElementById('viewerFrame');
+let isDragging=false,startX=0;
+
+viewerFrame.addEventListener('mousedown',e=>{isDragging=true;startX=e.clientX});
+viewerFrame.addEventListener('mousemove',e=>{
+  if(!isDragging)return;
+  const delta=e.clientX-startX;
+  viewerRotation+=delta*0.3;
+  viewerImg.style.transform=`scale(1.1) translateX(${viewerRotation%50}px)`;
+  startX=e.clientX;
+});
+viewerFrame.addEventListener('mouseup',()=>isDragging=false);
+viewerFrame.addEventListener('mouseleave',()=>isDragging=false);
+
+viewerFrame.addEventListener('touchstart',e=>{isDragging=true;startX=e.touches[0].clientX});
+viewerFrame.addEventListener('touchmove',e=>{
+  if(!isDragging)return;
+  const delta=e.touches[0].clientX-startX;
+  viewerRotation+=delta*0.3;
+  viewerImg.style.transform=`scale(1.1) translateX(${viewerRotation%50}px)`;
+  startX=e.touches[0].clientX;
+});
+viewerFrame.addEventListener('touchend',()=>isDragging=false);
+
+function rotateViewer(dir){
+  viewerRotation+=dir*30;
+  viewerImg.style.transform=`scale(1.1) translateX(${viewerRotation%50}px)`;
+}
+
+function toggleAutoRotate(){
+  autoRotate=!autoRotate;
+  event.target.classList.toggle('active');
+}
+
+setInterval(()=>{
+  if(autoRotate){
+    viewerRotation+=0.5;
+    viewerImg.style.transform=`scale(1.1) translateX(${viewerRotation%50}px)`;
+  }
+},50);
+
+function switchView(view,btn){
+  document.querySelectorAll('.viewer-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const imgs={
+    interior:'https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/199da7880-feb1-4cc6-bf3a-4d684d9736c5.png',
+    table:'https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/133572c55-3469-4db3-9ad9-6fe897d781b3.png',
+    product:'https://image.qwenlm.ai/public_source/bf1a8d59-85a0-47a0-a4b7-ccf512d0347d/1aa696f72-49e1-4122-84eb-ddbabed0b5e2.png'
+  };
+  viewerImg.src=imgs[view];
+}
+
+function toggleFullscreen(){
+  if(!document.fullscreenElement)viewerFrame.requestFullscreen();
+  else document.exitFullscreen();
+}
+
+// REVEAL ON SCROLL
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// INIT
+renderMenu();
+renderGallery();
+renderReviews();
+renderFAQ();
+updateCart();
+</script>
+</body>
+</html>
+
